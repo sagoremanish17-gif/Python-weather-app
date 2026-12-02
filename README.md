@@ -1,28 +1,17 @@
-# Python-weather-app
-First semester college assignment and practice code
+# Simple AI Video Prompt Saver
+prompts = []
 
-import random
+def add_prompt(title, prompt_text):
+    prompts.append({"title": title, "prompt": prompt_text})
+    print(f"Saved: '{title}' successfully!\n")
 
-def start_game():
-    secret_number = random.randint(1, 50)
-    attempts = 0
-    print("--- Welcome to the Number Guessing Game ---")
-    print("Maine 1 se 50 ke beech ek number socha hai. Guess karo!")
+def show_prompts():
+    print("--- Saved AI Video Prompts ---")
+    for index, item in enumerate(prompts, start=1):
+        print(f"{index}. {item['title']}: {item['prompt']}")
 
-    while True:
-        try:
-            guess = int(input("Apna guess likhein: "))
-            attempts += 1
+# Sample Data
+add_prompt("Luxury Car Commercial", "Cinematic 9:16 shot of a vintage car restoration, photorealistic, 4k")
+add_prompt("College Drama Scene", "Bollywood style dramatic entrance in college campus, slow motion")
 
-            if guess < secret_number:
-                print("Thoda bada number socho!")
-            elif guess > secret_number:
-                print("Thoda chhota number socho!")
-            else:
-                print(f"Shabaash! Aapne {attempts} attempts mein sahi number ({secret_number}) pehchan liya.")
-                break
-        except ValueError:
-            print("Kripya sirf number hi dalein.")
-
-if __name__ == "__main__":
-    start_game()
+show_prompts()
